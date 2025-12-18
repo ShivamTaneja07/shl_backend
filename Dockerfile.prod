@@ -1,0 +1,30 @@
+FROM python:3.10-slim AS runtime
+
+# ---- OS deps (FAISS + torch safe) ----
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# ---- Runtime env sanity ----
+ENV PYTHONUNBUFFERED=1
+ENV TOKENIZERS_PARALLELISM=false
+ENV PYTHONDONTWRITEBYTECODE=1
+
+# ---- App dir ----
+WORKDIR /app
+
+# ---- Install Python deps first (cache win) ----
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+# ---- Copy only what we need ----
+COPY app.py .
+COPY shl_catalog.csv .
+COPY .env .
+
+# ---- Port (Render ignores, Docker respects) ----
+EXPOSE 8000
+
+# ---- Production server ----
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]

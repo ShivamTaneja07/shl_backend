@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHL Talent Intelligence | Enterprise Dashboard</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --shl-blue: #0046ad;
+            --shl-light-blue: #eef4ff;
+            --accent-blue: #2563eb;
+        }
+
+        body { 
+            background-color: #f8fafc; 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #1e293b;
+        }
+
+        /* Premium Glassmorphism & UI Elements */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .match-gradient {
+            background: linear-gradient(135deg, var(--shl-blue) 0%, var(--accent-blue) 100%);
+        }
+
+        .active-glow {
+            box-shadow: 0 0 25px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Markdown-to-HTML Custom Styling (for the Strategy Blueprint) */
+        #aiSummaryContent h2 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 1.5rem 0 0.75rem 0;
+            display: flex;
+            align-items: center;
+        }
+
+        #aiSummaryContent h2::before {
+            content: "";
+            width: 4px;
+            height: 1.1rem;
+            background: var(--accent-blue);
+            margin-right: 10px;
+            border-radius: 4px;
+        }
+
+        #aiSummaryContent p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #475569;
+            margin-bottom: 1rem;
+        }
+
+        #aiSummaryContent strong {
+            color: var(--shl-blue);
+            background: var(--shl-light-blue);
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        #aiSummaryContent ul {
+            margin-top: 1rem;
+            padding-left: 0.25rem;
+        }
+
+        #aiSummaryContent li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.925rem;
+            color: #334155;
+        }
+
+        #aiSummaryContent li::before {
+            content: "\f058"; 
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+        }
+
+        /* Interactive Animations */
+        @keyframes reveal {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-reveal {
+            animation: reveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <nav class="sticky top-0 z-50 glass-card bg-white/80 border-b border-slate-200 px-8 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <div class="match-gradient w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-lg">
+                <i class="fas fa-brain-circuit"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-800 tracking-tight text-slate-900">SHL <span class="text-blue-600">Intelligence</span></h1>
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none">Talent Acquisition RAG v4.2</p>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-6">
+            <div class="hidden md:flex flex-col text-right">
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-tighter">System Engine</span>
+                <span class="text-xs font-800 text-green-600 flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span> ONLINE
+                </span>
+            </div>
+            <button onclick="window.location.reload()" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-shl-blue hover:text-white transition-all shadow-sm">
+                <i class="fas fa-rotate"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="max-w-[1600px] mx-auto p-8 grid grid-cols-12 gap-10">
+        
+        <div class="col-span-12 lg:col-span-5 space-y-8">
+            
+            <section class="glass-card p-8 rounded-[2.5rem] active-glow">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-800 text-slate-800 flex items-center gap-3">
+                        <i class="fas fa-file-signature text-blue-600"></i> Requirement Input
+                    </h3>
+                    <span id="charCount" class="text-[10px] font-bold text-slate-300">0 characters</span>
+                </div>
+                
+                <textarea id="jdInput" 
+                    oninput="updateCount()"
+                    class="w-full h-80 p-6 bg-slate-50 border-2 border-transparent focus:border-blue-100 rounded-3xl outline-none transition-all text-slate-700 text-sm resize-none leading-relaxed" 
+                    placeholder="Paste full job description, required tech stack, or behavioral requirements here..."></textarea>
+                
+                <button onclick="analyzeJD()" 
+                    class="w-full mt-6 match-gradient text-white font-bold py-5 rounded-2xl hover:opacity-90 hover:scale-[1.01] active:scale-95 transition-all shadow-xl shadow-blue-100 flex items-center justify-center gap-3 group">
+                    <i class="fas fa-wand-sparkles group-hover:rotate-12 transition-transform"></i>
+                    Generate Strategy Blueprint
+                </button>
+            </section>
+
+            <section id="aiInsightBox" class="hidden glass-card p-10 rounded-[2.5rem] border-t-4 border-t-blue-600 animate-reveal">
+                <div class="flex items-center justify-between mb-8">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-blue-600 p-2 rounded-xl text-white shadow-sm">
+                            <i class="fas fa-sparkles text-xs"></i>
+                        </div>
+                        <span class="text-[10px] font-900 tracking-[0.2em] text-blue-600 uppercase">Strategic Blueprint</span>
+                    </div>
+                    <button title="Copy to clipboard" class="text-slate-300 hover:text-blue-600 transition-colors">
+                        <i class="far fa-copy"></i>
+                    </button>
+                </div>
+                
+                <div id="aiSummaryContent">
+                    </div>
+                
+                <div class="mt-10 pt-6 border-t border-slate-100 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-shield-halved text-blue-400 text-xs"></i>
+                        <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Validated by SHL RAG Engine</span>
+                    </div>
+                    <span class="text-[9px] font-bold text-slate-300 uppercase">Model: GPT-4o-Mini</span>
+                </div>
+            </section>
+        </div>
+
+        <div class="col-span-12 lg:col-span-7">
+            
+            <div id="resultsMeta" class="hidden flex justify-between items-end mb-6 animate-reveal">
+                <div>
+                    <h2 class="text-2xl font-800 text-slate-900">Recommended Assessments</h2>
+                    <p class="text-slate-400 text-sm">Top matches synthesized from your catalog</p>
+                </div>
+                <div class="bg-white px-4 py-2 rounded-2xl border border-slate-100 shadow-sm text-xs font-bold text-slate-500">
+                    <span id="resultCount" class="text-blue-600">0</span> Modules Identified
+                </div>
+            </div>
+
+            <div id="loading" class="hidden flex flex-col items-center justify-center py-40 bg-white rounded-[3rem] border border-slate-100 shadow-inner">
+                <div class="relative mb-8">
+                    <div class="animate-spin rounded-full h-24 w-24 border-t-4 border-b-4 border-blue-600"></div>
+                    <i class="fas fa-microchip absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-blue-600 animate-pulse text-2xl"></i>
+                </div>
+                <p class="text-slate-500 font-bold tracking-widest uppercase text-xs">Synthesizing Intelligence...</p>
+                <p class="text-slate-300 text-[10px] mt-2 italic">Scanning high-dimensional vector space</p>
+            </div>
+
+            <div id="resultsGrid" class="space-y-6">
+                <div class="bg-white border-2 border-dashed border-slate-200 p-32 rounded-[3rem] text-center">
+                    <div class="w-24 h-24 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-8 text-slate-200">
+                        <i class="fas fa-layer-group text-4xl"></i>
+                    </div>
+                    <h4 class="text-slate-800 font-800 text-xl mb-3">Intelligence Feed Idle</h4>
+                    <p class="text-slate-400 max-w-sm mx-auto text-sm leading-relaxed">Provide a Job Description to activate the recommendation engine and generate talent insights.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function updateCount() {
+            const val = document.getElementById('jdInput').value;
+            document.getElementById('charCount').innerText = `${val.length} characters`;
+        }
+
+        async function analyzeJD() {
+            const query = document.getElementById('jdInput').value;
+            const grid = document.getElementById('resultsGrid');
+            const loader = document.getElementById('loading');
+            const meta = document.getElementById('resultsMeta');
+            const insightBox = document.getElementById('aiInsightBox');
+            const summaryContent = document.getElementById('aiSummaryContent');
+
+            if (!query.trim()) {
+                alert("The intelligence engine requires a job description to perform analysis.");
+                return;
+            }
+
+            // State: Reset & Load
+            grid.innerHTML = "";
+            meta.classList.add('hidden');
+            insightBox.classList.add('hidden');
+            loader.classList.remove('hidden');
+
+            try {
+                const response = await fetch('/api/recommend', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: query })
+                });
+
+                if (!response.ok) throw new Error("Connection to RAG Engine failed.");
+
+                const data = await response.json();
+                
+                // State: Success
+                loader.classList.add('hidden');
+                
+                // 1. Render AI Strategy Blueprint (HTML from Backend)
+                summaryContent.innerHTML = data.ai_analysis;
+                insightBox.classList.remove('hidden');
+
+                // 2. Update Metadata
+                meta.classList.remove('hidden');
+                document.getElementById('resultCount').innerText = data.recommended_assessments.length;
+
+                // 3. Render Assessment Stream
+                data.recommended_assessments.forEach((item, index) => {
+                    const card = `
+                        <div class="bg-white p-8 rounded-[2.5rem] shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 border border-slate-100 flex group animate-reveal" style="animation-delay: ${index * 150}ms">
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start mb-6">
+                                    <div>
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="text-[9px] font-black text-blue-600 bg-blue-50 px-3 py-1 rounded-full uppercase tracking-widest border border-blue-100">Verified Module</span>
+                                            ${index === 0 ? '<span class="text-[9px] font-black text-amber-600 bg-amber-50 px-3 py-1 rounded-full uppercase tracking-widest border border-amber-100">Primary Match</span>' : ''}
+                                        </div>
+                                        <h3 class="text-2xl font-800 text-slate-800 group-hover:text-blue-600 transition-colors leading-tight">${item.name}</h3>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-[10px] font-bold text-slate-300 uppercase tracking-widest mb-1">Confidence</div>
+                                        <div class="text-2xl font-900 text-blue-600">${item.match_score}%</div>
+                                    </div>
+                                </div>
+                                
+                                <p class="text-slate-500 text-sm mb-8 leading-relaxed line-clamp-2">${item.description || "Comprehensive SHL competency evaluation module."}</p>
+                                
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                                    <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 text-center">
+                                        <div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Time</div>
+                                        <div class="text-xs font-800 text-slate-700">${item.duration || 15}m</div>
+                                    </div>
+                                    <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 text-center col-span-1">
+                                        <div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Type</div>
+                                        <div class="text-xs font-800 text-slate-700 truncate px-2">${item.test_type[0] || 'Skill'}</div>
+                                    </div>
+                                    <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 text-center flex flex-col justify-center items-center col-span-2">
+                                        <div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Remote Ready</div>
+                                        <div class="text-[10px] font-800 text-green-600">YES <i class="fas fa-check-circle ml-1"></i></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between border-t border-slate-50 pt-6">
+                                    <div class="text-[11px] font-bold text-slate-400 flex items-center bg-slate-50 px-5 py-3 rounded-2xl italic gap-3">
+                                        <i class="fas fa-quote-left text-blue-200"></i> 
+                                        <span>${item.reasoning || "Optimized for core competency alignment."}</span>
+                                    </div>
+                                    <a href="${item.url}" target="_blank" class="h-14 w-14 match-gradient text-white rounded-2xl flex items-center justify-center hover:shadow-lg shadow-blue-200 transition-all">
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    grid.innerHTML += card;
+                });
+
+            } catch (err) {
+                console.error(err);
+                loader.classList.add('hidden');
+                grid.innerHTML = `
+                    <div class="bg-red-50 p-12 rounded-[3rem] border border-red-100 text-center animate-reveal">
+                        <div class="w-16 h-16 bg-red-100 text-red-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-triangle-exclamation text-2xl"></i>
+                        </div>
+                        <h4 class="text-red-800 font-bold text-lg mb-2">Engine Connectivity Error</h4>
+                        <p class="text-red-600 text-sm max-w-sm mx-auto">Unable to establish connection with the RAG backend. Please ensure the FastAPI server is running on port 8000.</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

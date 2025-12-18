@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+pandas
+faiss-cpu
+sentence-transformers
+openai
+markdown2
+python-dotenv
+# Essential for Render
+python-multipart
+numpy
+torch
